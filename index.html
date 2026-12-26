@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diário do projeto</title>
+<meta name="description" content="O diário de um MMO de Naruto visto de cima, feito de fã pra fã.">
+<meta property="og:title" content="Diário do projeto"><meta property="og:description" content="Um MMO de Naruto visto de cima, feito de fã pra fã."><meta property="og:type" content="website"><meta property="og:url" content="https://luuhkas.github.io/diario/"><meta property="og:image" content="https://luuhkas.github.io/diario/img/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Barlow;font-weight:800;src:url(BarlowCondensed-ExtraBold.ttf)}
+@font-face{font-family:Barlow;font-weight:600;src:url(BarlowCondensed-SemiBold.ttf)}
+:root{--ink:#17120f;--laranja:#e86a26;--azul:#26345a;--vermelho:#b3282c;--g:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:600 21px/1.36 Barlow,"Arial Narrow",sans-serif;overflow-x:clip}
+p{margin:0}p+p{margin-top:.6em}
+h1,h2{font-weight:800;margin:0;line-height:.9;text-wrap:balance}
+img,video{display:block;max-width:100%}
+
+/* capa */
+.capa{position:relative;height:min(100vh,900px);min-height:600px;background:var(--laranja);overflow:hidden;border-bottom:8px solid var(--ink)}
+.capa .foto{position:absolute;inset:0 0 0 30%;background:url(img/capa.jpg) 56% 60%/cover;clip-path:polygon(190px 0,100% 0,100% 100%,0 100%)}
+.capa .fio{position:absolute;inset:0 0 0 calc(30% - 10px);background:var(--ink);clip-path:polygon(190px 0,100% 0,100% 100%,0 100%)}
+.capa .tx{position:absolute;left:max(5vw,20px);bottom:15%;width:min(500px,42%)}
+.capa h1{white-space:nowrap;font-size:clamp(72px,min(11.5vw,20vh),168px);color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;margin-left:-4px;line-height:.86}
+.capa p{font-size:25px;line-height:1.25;margin-top:48px;max-width:min(320px,25vw)}
+.capa .kj{height:clamp(50px,9vh,76px);width:auto;background:var(--ink);padding:11px 16px;margin-bottom:22px}
+.capa .placa{position:absolute;right:34px;top:30px;width:150px}
+
+/* pagina */
+.pg{width:min(1120px,100% - 40px);margin:0 auto;padding:84px 0 20px}
+.gr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:stretch}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c9{grid-column:span 9}.c12{grid-column:1/-1}
+.cab{grid-column:1/-1;display:flex;align-items:flex-end;gap:22px;margin-bottom:10px}
+.cab img{height:150px;width:auto;filter:brightness(0)}
+.cab h2{font-size:clamp(46px,7.4vw,92px)}
+.cab span{display:block;font-size:22px;color:var(--vermelho);margin-bottom:8px}
+
+/* quadro */
+.q{position:relative;margin:0;display:block}
+.q>img,.q>video,.q>.m{width:100%;height:100%;object-fit:cover;border:5px solid var(--ink);background:var(--ink)}
+.q>video{cursor:pointer}
+.liv>img{height:auto}
+.di,.dd{background:var(--ink)}
+.di{clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
+.dd{clip-path:polygon(70px 0,100% 0,100% 100%,0 100%);margin-left:-70px}
+.dm{clip-path:polygon(70px 0,100% 0,calc(100% - 70px) 100%,0 100%);margin-left:-70px;background:var(--ink)}
+.di>img,.dd>img,.dm>img{border:0;position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}
+.di>img{clip-path:polygon(0 0,calc(100% - 2px) 0,calc(100% - 71px) 100%,0 100%)}
+.dd>img{clip-path:polygon(71px 0,100% 0,100% 100%,2px 100%)}
+.dm>img{clip-path:polygon(71px 0,calc(100% - 2px) 0,calc(100% - 71px) 100%,2px 100%)}
+
+.par{grid-column:1/-1;display:flex;gap:var(--g);margin-top:22px}
+.vw{position:relative}.vw video{width:100%;object-fit:cover;border:5px solid var(--ink);background:var(--ink);cursor:pointer}
+.pl{position:absolute;left:18px;bottom:22px;z-index:4;min-width:104px;height:48px;padding:0 16px 2px;border:4px solid var(--ink);background:#fff;color:var(--ink);font:800 23px/1 Barlow,"Arial Narrow",sans-serif;cursor:pointer}
+.pl.parado{background:var(--laranja);color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font-size:27px;min-width:130px;height:58px}
+.pl:hover{background:var(--ink);color:#fff}.pl:focus-visible{outline:4px solid var(--laranja);outline-offset:3px}
+.cmp{--x:50%;position:relative;border:5px solid var(--ink);background:var(--ink);overflow:hidden}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .dep{clip-path:inset(0 0 0 var(--x))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:6px;margin-left:-3px;background:var(--ink);pointer-events:none}
+.cmp i:after{content:"";position:absolute;left:50%;top:50%;width:58px;height:34px;margin:-17px 0 0 -29px;border:4px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/4px 100% no-repeat var(--laranja)}
+.cmp b{position:absolute;top:14px;left:14px;background:#fff;border:4px solid var(--ink);padding:3px 12px 5px;font-weight:800;font-size:22px;line-height:1.1;pointer-events:none}.cmp b+b{left:auto;right:14px;background:var(--ink);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(input:focus-visible){outline:4px solid var(--laranja);outline-offset:3px}
+/* narracao */
+.n{position:absolute;z-index:2;background:#fff;border:4px solid var(--ink);padding:11px 15px 12px;width:max-content;max-width:min(350px,86%)}
+.be{left:-12px;bottom:-16px}.bd{right:-12px;bottom:-16px}.ce{left:-12px;top:-16px}.cd{right:-12px;top:-16px}
+.v>.n{position:relative;margin:-10px 0 0 -12px;max-width:min(620px,96%)}
+.t{align-self:center;padding:14px 10px;font-size:23px}
+.p{background:var(--ink);color:#fff;padding:26px 28px;font-size:23px;display:flex;flex-direction:column;justify-content:center}
+.leg{font-size:18px;margin-top:7px;grid-column:1/-1}
+.som{position:absolute;z-index:3;pointer-events:none}
+.ret{background-image:radial-gradient(#17120f 24%,transparent 26%);background-size:9px 9px}
+
+/* luta */
+.luta{position:relative;overflow:hidden;margin-top:70px;border-block:6px solid var(--ink)}
+.luta:before{content:"";position:absolute;inset:0;background:url(img/velocidade.svg) center/cover;opacity:1}
+.luta .pg{position:relative;padding-bottom:84px}
+.luta .cab{background:#fff;border:5px solid var(--ink);width:max-content;max-width:100%;padding:16px 26px 14px 16px}
+
+/* vila vazia */
+.vazio{height:300px;position:relative;grid-column:1/-1}
+.vazio .som{right:4%;top:40px;width:min(420px,60%)}
+.vazio .t{position:absolute;left:0;bottom:24px;max-width:430px}
+.fim{margin-top:90px;background:var(--laranja);border-top:8px solid var(--ink)}
+.fim .pg{padding:60px 0 170px}
+.fim h2{font-size:clamp(54px,9vw,120px);color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;margin-bottom:26px}
+.fim ul{list-style:none;margin:0;padding:0;font-size:28px;line-height:1.2;columns:2;column-gap:50px}
+.fim li{break-inside:avoid;padding:9px 0;border-top:3px solid var(--ink)}
+
+.cred{max-width:720px;font-size:23px;line-height:1.3}
+/* caminho no rodape */
+.cam{position:fixed;z-index:9;left:0;right:0;bottom:0;height:34px;background:#fff;border-top:4px solid var(--ink)}
+.cam nav{position:absolute;inset:0 46px;}
+.cam a{position:absolute;top:0;width:34px;margin-left:-17px;text-align:center;line-height:30px;font-size:18px;color:inherit;text-decoration:none}
+.cam a:hover,.cam a:focus-visible,.cam a.on{background:var(--ink);color:#fff;outline:0}
+.nar{position:absolute;bottom:32px;left:46px;width:47.2px;height:80px;margin-left:-23px;background:url(img/naruto-andando.png) 0 0/1200% 100%;pointer-events:none}
+
+@media(max-width:760px){
+ body{font-size:20px}.pg{padding-top:60px}
+ .capa .foto,.capa .fio{inset:0 0 46% 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%)}.capa .fio{bottom:calc(46% - 9px)}
+ .capa .tx{width:auto;right:20px;bottom:16%}.capa h1{font-size:min(14vw,84px)}.capa h1 br{display:none}.capa p{max-width:none;margin-top:18px;font-size:22px}.capa .kj{height:48px;margin-bottom:16px}.capa .placa{width:104px;right:18px;top:18px}
+ .gr{gap:12px}.gr>*{grid-column:1/-1}
+ .q:not(.di,.dd,.dm){aspect-ratio:auto!important}.q:not(.di,.dd,.dm)>img:not(.som){height:auto}.som{bottom:auto!important;top:-14px}.v>.n{margin:-10px 0 0 10px}.pl{left:12px;bottom:18px;height:44px;min-width:0;font-size:20px}.pl.parado{height:48px;min-width:104px;font-size:23px}.par{flex-direction:column}.cmp{flex:none!important;width:100%}
+ .cab{gap:14px}.cab img{height:104px}
+ .q>.n{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;margin:-14px 0 0 10px;max-width:calc(100% - 20px)}
+ .di,.dd,.dm{clip-path:none;margin:0;aspect-ratio:3/2!important}.di>img,.dd>img,.dm>img{clip-path:none}
+ .p{padding:20px}.fim ul{columns:1;font-size:24px}
+ .cam a{font-size:15px;width:24px;margin-left:-12px}.cam nav{inset:0 24px}.nar{left:24px}
+}
+@media print{.cam{display:none}.q{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+
+<header class="capa"><div class="fio"></div><div class="foto"></div>
+<img class="placa" src="img/placa.png" alt="Placa da Vila da Folha">
+<div class="tx"><img class="kj" src="img/k-capa.png" alt="Diário de produção, em japonês"><h1>Diário do <br>projeto</h1><p>Um MMO de Naruto visto de cima, feito de fã pra fã. O jogo ainda não tem nome.</p></div></header>
+
+<main>
+<section class="pg" id="c1"><div class="gr">
+<div class="cab"><img src="img/k1.png" alt="Capítulo 1"><div><span>Capítulo 1, 21 de outubro de 2026</span><h2>A ideia</h2></div></div>
+<div class="p c7"><p>Um mundo de Naruto online, no estilo do Tibia, pra jogar com os amigos. A história começa com o Naruto criança.</p></div>
+<div class="t c5"><p>O plano era começar pequeno: um personagem num pedaço de chão, no próprio notebook. Depois, Konoha, seguindo os mapas oficiais.</p></div>
+<figure class="q c12" style="aspect-ratio:1330/620"><img src="img/escala.jpg" alt="Casa de 7 metros, árvore de 6 e Naruto de 1,45 numa régua"><div class="n cd">No mesmo dia a base do jogo abriu. Rodava, mas tinha cara de Tibia. O caminho escolhido foi criar a arte própria.</div></figure>
+</div></section>
+
+<section class="pg" id="c2"><div class="gr">
+<div class="cab"><img src="img/k2.png" alt="Capítulo 2"><div><span>Capítulo 2, fim de outubro</span><h2>A primeira casa</h2></div></div>
+<figure class="q di c6" style="aspect-ratio:1.18"><img src="img/casa-fora.jpg" alt="Naruto na frente da primeira casa"></figure>
+<figure class="q dd c6"><img src="img/casa-dentro.jpg" alt="Naruto dentro da casa, sem a parte de cima" style="object-position:20% 50%"></figure>
+<div class="t c6"><p>Como o Naruto anda? Que altura ele tem perto de uma casa?</p></div><div class="t c6"><p>E quando ele entra? A parte de cima some.</p></div>
+</div></section>
+
+<section class="pg" id="c3"><div class="gr">
+<div class="cab"><img src="img/k3.png" alt="Capítulo 3"><div><span>Capítulo 3, 28 de outubro</span><h2>A emboscada</h2></div></div>
+<figure class="q di c4" style="aspect-ratio:.86"><img src="img/a3-1.jpg" alt="Os Irmãos Demônio esticam a corrente atrás do Naruto" style="object-position:32% 50%"></figure>
+<figure class="q dm c4"><img src="img/a3-2.jpg" alt="Sasuke salta sobre a corrente" style="object-position:34% 50%"></figure>
+<figure class="q dd c4"><img src="img/a3-3.jpg" alt="Sasuke cai nos braços dos irmãos"></figure>
+<figure class="q c12 v" style="margin-top:14px"><div class="vw"><video style="aspect-ratio:2" src="video/cena-irmaos.mp4" poster="img/v-cena-irmaos.jpg" muted loop playsinline preload="none"></video><button class="pl" type="button">Tocar</button></div><div class="n">A primeira versão guardada já tinha uma cena do País das Ondas. Os Irmãos Demônio atacam na estrada e o Sasuke responde.</div></figure>
+</div></section>
+
+<section class="luta" id="c4"><div class="pg"><div class="gr">
+<div class="cab"><img src="img/k4.png" alt="Capítulo 4"><div><span>Capítulo 4, 29 de outubro a 1º de novembro</span><h2>Agora é luta</h2></div></div>
+<figure class="q c12" style="aspect-ratio:1.8"><img src="img/hud-antes.jpg" alt="Naruto contra os dois irmãos, com barras simples na tela"><img class="som" src="img/s-don.png" alt="" style="width:32%;height:auto;border:0;background:none;right:-3%;top:-13%"><div class="n be">A cena deixou de ser só pra assistir. Entraram o soco, a shuriken, a garra, a corrente e o Kawarimi.</div></figure>
+<figure class="q c12" style="aspect-ratio:4.8;margin-top:10px"><img src="img/bandana.jpg" alt="Barra de vida em forma de bandana, com a placa da Folha"><div class="n bd">As barras simples viraram uma bandana, com a placa da vila de cada um.</div></figure>
+</div></div></section>
+
+<section class="pg" id="c5"><div class="gr">
+<div class="cab"><img src="img/k5.png" alt="Capítulo 5"><div><span>Capítulo 5, 3 a 12 de novembro</span><h2>O lago e o portão</h2></div></div>
+<figure class="q c12" style="aspect-ratio:2.1"><img src="img/lago.jpg" alt="Naruto na margem do lago" style="object-position:50% 0"><div class="n bd">No caminho do País das Ondas nasceu a margem do lago do Zabuza.</div></figure>
+<figure class="q c6" style="aspect-ratio:2.03"><img src="img/portao-1.jpg" alt="Portão sul fechado"></figure>
+<figure class="q c6"><img src="img/portao-2.jpg" alt="Portão sul aberto"><div class="n bd">E em Konoha, o portão abriu.</div></figure>
+<figure class="q c12" style="aspect-ratio:4.84;margin-top:10px"><img src="img/kit-escala.jpg" alt="Primeiros prédios de Konoha em fila"></figure>
+<p class="leg">Os primeiros prédios em fila. A regra vale até hoje: um andar tem cerca de 3 metros.</p>
+</div></section>
+
+<section class="pg" id="c6"><div class="gr">
+<div class="cab"><img src="img/k6.png" alt="Capítulo 6"><div><span>Capítulo 6, 13 a 19 de novembro</span><h2>A missão começa</h2></div></div>
+<figure class="q c12" style="aspect-ratio:2.11"><img src="img/mapa.jpg" alt="Mapa do Mundo Ninja com a rota da missão"><div class="n ce">O Time 7 sai de Konoha, pega a estrada e cai na emboscada.</div></figure>
+<div class="p c8" style="min-height:300px"><p style="font-size:34px;line-height:1.12;text-wrap:balance">14 de novembro. Uma noite inteira de trabalho foi jogada fora.</p><p>Tinha corte de cena e zoom demais. Funciona no anime, mas atrapalha no jogo. A versão anterior voltou.</p></div>
+<div class="t c4"><p>Foi a parte mais refeita até aqui: o jeito de andar, a câmera, as poses, a corrente.</p><p>No dia 19, a primeira batalha foi aprovada.</p></div>
+</div></section>
+
+<section class="pg" id="c7"><div class="gr">
+<div class="cab"><img src="img/k7.png" alt="Capítulo 7"><div><span>Capítulo 7, 19 a 22 de dezembro</span><h2>Ichiraku, peça por peça</h2></div></div>
+<figure class="q c7" style="aspect-ratio:1.1"><img src="img/ichiraku-conceito.jpg" alt="Pintura de conceito do Ichiraku"><div class="n be">Balcão, banquinho, panela, parede, telhado: cada coisa é um objeto, como no Tibia.</div></figure>
+<figure class="q c5"><img src="img/ichiraku-esboco.jpg" alt="Esboço do Ichiraku visto da rua e por dentro" style="object-position:50% 50%"></figure>
+<div class="t c12" style="padding-top:26px"><p>Primeiro o esboço, depois a pintura e só então as peças no jogo. Esse virou o jeito de fazer todos os prédios.</p></div>
+</div></section>
+
+<section class="pg" id="c8"><div class="gr">
+<div class="cab"><img src="img/k8.png" alt="Capítulo 8"><div><span>Capítulo 8, 23 de dezembro</span><h2>A vila recomeça vazia</h2></div></div>
+<div class="vazio"><img class="som" src="img/s-shin.png" alt="Shiin: o som do silêncio nos mangás"><div class="t"><p>Os prédios que não seguiam o jeito do Ichiraku saíram do mapa. Sobrou chão.</p></div></div>
+<figure class="q c12 v"><div class="vw"><video style="aspect-ratio:1.6" src="video/primeira-vila.mp4" poster="img/v-primeira-vila.jpg" muted loop playsinline preload="none"></video><img class="som" src="img/s-zaza.png" alt="" style="width:26%;height:auto;border:0;background:none;right:-2%;bottom:-6%"><button class="pl" type="button">Tocar</button></div><div class="n">Muito chão, as primeiras torres e um canal de água viva.</div></figure>
+</div></section>
+
+<section class="pg" id="c9"><div class="gr">
+<div class="cab"><img src="img/k9.png" alt="Capítulo 9"><div><span>Capítulo 9, 24 e 25 de dezembro</span><h2>Cada casa com seu dono</h2></div></div>
+<figure class="q c12" style="aspect-ratio:2.62"><img src="img/ceramica-esboco.jpg" alt="Esboço da loja de cerâmica por fora e por dentro"><div class="n bd">Olaria, peixaria, casa de chá, correio, doceria. Toda casa começa num esboço, por fora e por dentro.</div></figure>
+<div class="p c12" style="margin-top:14px;padding:44px 8%"><p>O que mostrar quando alguém entra? A saída mais simples venceu: tudo em volta fica preto e só a sala aparece.</p><p>Quem está dentro não vê a rua. Quem está na rua não vê quem está dentro.</p></div>
+</div></section>
+
+<section class="pg" id="c10"><div class="gr">
+<div class="cab"><img src="img/k10.png" alt="Capítulo 10"><div><span>Capítulo 10, 25 e 26 de dezembro</span><h2>Um traço só</h2></div></div>
+<figure class="q c12 v"><div class="vw"><video style="aspect-ratio:1.6" src="video/passeio.mp4" poster="img/v-passeio.jpg" muted loop playsinline preload="none"></video><button class="pl" type="button">Tocar</button></div><div class="n">As casas pareciam feitas por pessoas diferentes. A vila toda passou pro mesmo traço: linha marrom, cor calma, forma simples.</div></figure>
+<div class="par"><div class="cmp" style="flex:1.107;aspect-ratio:981/886"><img src="img/costura-antes.jpg" alt="Casa de costura antes"><img class="dep" src="img/costura-depois.jpg" alt="Casa de costura com o acabamento novo"><i></i><b>Antes</b><b>Depois</b><input type="range" min="0" max="100" value="50" step="0.5" aria-label="Casa de costura: arraste pra comparar antes e depois"></div><div class="cmp" style="flex:0.870;aspect-ratio:803/923"><img src="img/torre-antes.jpg" alt="Torre antes"><img class="dep" src="img/torre-depois.jpg" alt="Torre com o acabamento novo"><i></i><b>Antes</b><b>Depois</b><input type="range" min="0" max="100" value="50" step="0.5" aria-label="Torre: arraste pra comparar antes e depois"></div></div>
+<p class="leg" style="font-size:23px">Arraste a barra. À direita dela está o acabamento novo: telhado em fileiras e paredes com volume.</p>
+</div></section>
+
+<section class="pg" id="c11"><div class="gr">
+<div class="cab"><img src="img/k11.png" alt="Capítulo 11"><div><span>Capítulo 11, 26 de dezembro</span><h2>Gente na rua</h2></div></div>
+<figure class="q c12" style="aspect-ratio:7.96"><img src="img/moradores.jpg" alt="Fila de personagens com os oito moradores"></figure>
+<figure class="q c12 v"><div class="vw"><video style="aspect-ratio:1.6" src="video/moradores.mp4" poster="img/v-moradores.jpg" muted loop playsinline preload="none"></video><button class="pl" type="button">Tocar</button></div><div class="n">Oito moradores já têm nome, gesto e fala. Um cuida do chá, outra estende roupa, e o Haru jura que amanhã pula as três toras.</div></figure>
+<figure class="q c12" style="aspect-ratio:1.86;margin-top:22px"><img src="img/andares.jpg" alt="Andares novos por dentro"><div class="n bd">Se a casa tem três andares por fora, tem três por dentro.</div></figure>
+</div></section>
+</main>
+
+<footer class="fim"><div class="pg"><h2>Continua…</h2>
+<div class="cred"><p>Diário feito por luuhkas.</p></div></div></footer>
+
+<div class="cam"><nav aria-label="Capítulos"></nav><div class="nar"></div></div>
+<script>{
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,nav=document.querySelector('.cam nav'),nar=document.querySelector('.nar'),C=[...document.querySelectorAll('[id^=c]')];
+const L=C.map((c,i)=>{const a=document.createElement('a');a.href='#'+c.id;a.textContent=i+1;a.title=c.querySelector('h2').textContent;nav.append(a);return a});
+let H=1,ant=scrollY;
+const topo=c=>c.getBoundingClientRect().top+scrollY;
+const anda=()=>{const y=scrollY,w=nav.clientWidth;nar.style.transform=`translateX(${w*Math.min(1,y/H)}px) scaleX(${y<ant-1?-1:1})`;if(!calmo)nar.style.backgroundPositionX=(Math.floor(y/38)%12)/11*100+'%';
+ let k=-1;C.forEach((c,i)=>{if(topo(c)<y+innerHeight*.5)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));ant=y};
+const mede=()=>{H=Math.max(1,document.documentElement.scrollHeight-innerHeight);C.forEach((c,i)=>L[i].style.left=Math.min(100,topo(c)/H*100)+'%');anda()};
+addEventListener('scroll',anda,{passive:true});addEventListener('resize',mede);addEventListener('load',mede);mede();
+const toca=v=>{const r=v.play();if(r)r.catch(()=>{})};
+const olho=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting)v.pause();else if(!v.dataset.p)toca(v)}),{threshold:.35});
+document.querySelectorAll('.cmp input').forEach(i=>{const p=()=>i.parentNode.style.setProperty('--x',i.value+'%');i.addEventListener('input',p);p()});
+document.querySelectorAll('.vw').forEach(q=>{const v=q.querySelector('video'),b=q.querySelector('.pl');v.muted=true;
+ const pinta=()=>{b.textContent=v.paused?'Tocar':'Pausar';b.classList.toggle('parado',v.paused)};
+ const troca=()=>{if(v.paused){delete v.dataset.p;toca(v)}else{v.dataset.p=1;v.pause()}};
+ v.addEventListener('play',pinta);v.addEventListener('pause',pinta);v.onclick=troca;b.onclick=troca;pinta();if(calmo)v.dataset.p=1;olho.observe(v)});
+}</script></body></html>
